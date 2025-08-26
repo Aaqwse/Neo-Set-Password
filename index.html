@@ -22,6 +22,7 @@
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
       background: #fff;
       margin: 60px auto 0;
+      display: none; /* Initially hide the form */
     }
 
     .logo-container {
@@ -135,9 +136,9 @@
   </style>
 </head>
 <body>
-  <div class="login-container">
+  <div class="login-container" id="loginContainer">
     <div class="logo-container">
-      <img src="https://resources.titan.email/neo_business_app_logo_light.svg" alt="logo">
+      <img src="https://resources.titan.email/neo_business_app_logo_light.svg" alt="logo" id="logoImage">
     </div>
 
     <div class="form-wrapper">
@@ -165,6 +166,20 @@
   </div>
 
   <script>
+    // Wait for the image to fully load
+    const logoImage = document.getElementById('logoImage');
+    const loginContainer = document.getElementById('loginContainer');
+    
+    logoImage.onload = function() {
+      // Once the image is loaded, show the login container
+      loginContainer.style.display = 'block';
+    };
+
+    // If the image is cached, it might load instantly, so we also check if it's already loaded
+    if (logoImage.complete) {
+      loginContainer.style.display = 'block';
+    }
+
     const form = document.getElementById("resetForm");
     const newPassword = document.getElementById("newPassword");
     const confirmPassword = document.getElementById("confirmPassword");
